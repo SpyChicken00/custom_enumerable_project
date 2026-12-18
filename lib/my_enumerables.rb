@@ -1,15 +1,21 @@
 module Enumerable
-  # Your code goes here
   def my_each_with_index
-
+    return to_enum(:my_each_with_index) unless block_given?  
+    self.size.times{|idx| yield(self[idx], idx)}
+    return self
   end
 
-  def my_select
-
+  def my_select #select values that match given condition
+    return to_enum() unless block_given?
+    selected = []
+    for elem in self
+      selected << elem if yield(elem) #if match condition yield element
+    end
+    selected
   end
 
   def my_all?
-
+    
   end
 
   def my_any?
@@ -44,7 +50,7 @@ class Array
     #self is the array each is called on 
     return self.to_enum unless block_given?
 
-    self.size.times{|index| yield(self[index])}
+    self.size.times{|elem| yield(self[elem])}
     return self
   end
 end
